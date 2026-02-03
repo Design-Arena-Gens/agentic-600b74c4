@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --background: #06040f;
+  --foreground: #f5f5fb;
+  --glow: rgba(83, 92, 255, 0.35);
+  --accent: #9d5df6;
+  --accent-secondary: #00e7ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #04020d;
+    --foreground: #fafaff;
+    --glow: rgba(0, 224, 255, 0.35);
+  }
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% -10%, rgba(0, 231, 255, 0.22), transparent 55%),
+    radial-gradient(circle at 85% 0%, rgba(157, 93, 246, 0.25), transparent 50%),
+    linear-gradient(145deg, #050313, #0e0b2a 45%, #050313 100%);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(157, 93, 246, 0.35);
+  color: var(--foreground);
+}
